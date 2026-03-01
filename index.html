@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Mitra | Smart Farming for Prosperous Harvests</title>
+  <meta name="description" content="Green Mitra (Krishi Mitra) empowers small and medium farmers in India with AI-driven crop diagnosis, weather forecasts, expert farming advice, and a thriving community marketplace." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" fill="#1B4332" stroke="#2D6A4F" stroke-width="2"/>
+            <!-- Tractor body -->
+            <rect x="14" y="28" width="22" height="14" rx="3" fill="#52B788"/>
+            <rect x="22" y="22" width="14" height="10" rx="2" fill="#40916C"/>
+            <!-- Big wheel -->
+            <circle cx="19" cy="40" r="7" fill="#1B4332" stroke="#95D5B2" stroke-width="2"/>
+            <circle cx="19" cy="40" r="3" fill="#52B788"/>
+            <!-- Small wheel -->
+            <circle cx="33" cy="40" r="5" fill="#1B4332" stroke="#95D5B2" stroke-width="1.5"/>
+            <circle cx="33" cy="40" r="2" fill="#52B788"/>
+            <!-- Leaf on top -->
+            <path d="M36 14 C36 14 48 10 46 22 C44 30 36 28 36 28 C36 28 34 20 36 14Z" fill="#74C69D"/>
+            <path d="M36 14 C36 22 36 28 36 28" stroke="#2D6A4F" stroke-width="1.5"/>
+            <!-- Signal waves -->
+            <path d="M38 32 Q42 28 46 30" stroke="#95D5B2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M38 28 Q44 22 50 26" stroke="#95D5B2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <span class="logo-text"><span class="green">Green</span><span class="dark">Mitra</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features" class="nav-link">AI Assistant</a>
+        <a href="#features" class="nav-link">Crop Diagnosis</a>
+        <a href="#market" class="nav-link">Marketplace</a>
+        <a href="#community" class="nav-link">Community</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="btn btn-primary" id="getCropAdviceBtn">Get Instant Crop Advice</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-overlay"></div>
+    <!-- Animated particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container hero-container">
+      <div class="hero-left" data-aos="fade-right">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          AI-Powered Farming Solutions
+        </div>
+        <h1 class="hero-title">
+          Smart Farming<br />
+          for <span class="hero-highlight">Prosperous</span><br />
+          Harvests
+        </h1>
+        <p class="hero-subtitle">
+          Krishi Mitra empowers small and medium farmers in India with AI-driven crop diagnosis, weather forecasts, expert farming advice, and a thriving community marketplace.
+        </p>
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary btn-lg" id="getStartedBtn">
+            <span class="btn-icon">+</span> Get Started Free
+          </a>
+          <a href="#" class="btn btn-outline btn-lg" id="askAIBtn">
+            <span class="btn-icon">💬</span> Ask AI Assistant
+          </a>
+        </div>
+        <div class="hero-social-proof">
+          <div class="sp-avatars">
+            <div class="sp-avatar" style="background: #52B788">F</div>
+            <div class="sp-avatar" style="background: #40916C">K</div>
+            <div class="sp-avatar" style="background: #2D6A4F">R</div>
+          </div>
+          <p><strong>10,000+</strong> Farmers Trust Krishi Mitra</p>
+        </div>
+      </div>
+
+      <div class="hero-right" data-aos="fade-left">
+        <!-- Weather Card -->
+        <div class="hero-card weather-card" style="--delay:0s">
+          <div class="card-header">
+            <span class="card-title">3-Day Weather</span>
+            <span class="card-icon">⛅</span>
+          </div>
+          <div class="weather-rows">
+            <div class="weather-row">
+              <span class="wr-day">Today</span>
+              <span class="wr-temp">28°C</span>
+              <span class="wr-icon">🌧️</span>
+              <span class="wr-pct">40%</span>
+            </div>
+            <div class="weather-row">
+              <span class="wr-day">Tomorrow</span>
+              <span class="wr-temp">30°C</span>
+              <span class="wr-icon">☀️</span>
+              <span class="wr-pct">20%</span>
+            </div>
+            <div class="weather-row">
+              <span class="wr-day">Day After</span>
+              <span class="wr-temp">27°C</span>
+              <span class="wr-icon">⛅</span>
+              <span class="wr-pct">60%</span>
+            </div>
+          </div>
+        </div>
+        <!-- Crop Diagnosis Card -->
+        <div class="hero-card diagnosis-card" style="--delay:0.1s">
+          <div class="card-header">
+            <span class="card-title">Crop Diagnosis</span>
+            <span class="card-icon green-icon">🌿</span>
+          </div>
+          <p class="card-desc">Upload a photo of your crop and get instant AI-powered disease identification</p>
+          <a href="#" class="card-link">Diagnose Now →</a>
+        </div>
+        <!-- AI Farming Expert Card -->
+        <div class="hero-card ai-card" style="--delay:0.2s">
+          <div class="card-header">
+            <span class="card-title">AI Farming Expert</span>
+            <span class="card-icon purple-icon">🤖</span>
+          </div>
+          <p class="card-desc">Get voice-first farming advice in your local language</p>
+          <a href="#" class="card-link">Chat Now →</a>
+        </div>
+        <!-- Marketplace Card -->
+        <div class="hero-card market-card" style="--delay:0.3s">
+          <div class="card-header">
+            <span class="card-title">Marketplace</span>
+            <span class="card-icon red-icon">🏪</span>
+          </div>
+          <p class="card-desc">Buy & sell organic products at real-time market prices</p>
+          <a href="#" class="card-link">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES SECTION ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-label">A Complete Digital Ecosystem Designed Specifically for Indian Farmers</div>
+      <div class="features-grid">
+
+        <!-- Row 1 -->
+        <div class="feature-card" data-aos="fade-up" data-delay="0">
+          <div class="feat-icon-wrap" style="background: #f0fdf4; color: #16a34a;">
+            <span>🎙️</span>
+          </div>
+          <h3>Voice AI Assistant</h3>
+          <p>Speak in your language – Hindi, Marathi, Tamil, Telugu, Kannada, or Gujarati – and get instant farming advice.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="100">
+          <div class="feat-icon-wrap" style="background: #f0fdf4; color: #16a34a;">
+            <span>📷</span>
+          </div>
+          <h3>Crop Diagnosis</h3>
+          <p>Upload crop photos and get instant AI-powered disease identification with treatment recommendations.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="200">
+          <div class="feat-icon-wrap" style="background: #fffbeb; color: #d97706;">
+            <span>⛅</span>
+          </div>
+          <h3>Weather Forecast</h3>
+          <p>3-day weather forecast with temperature, rain probability, and humidity – all location-based.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="300">
+          <div class="feat-icon-wrap" style="background: #f5f3ff; color: #7c3aed;">
+            <span>📚</span>
+          </div>
+          <h3>Crop Knowledge</h3>
+          <p>Search any crop and get comprehensive guidance on soil, irrigation, fertilizers, and best practices.</p>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="feature-card" data-aos="fade-up" data-delay="0">
+          <div class="feat-icon-wrap" style="background: #fef2f2; color: #dc2626;">
+            <span>👥</span>
+          </div>
+          <h3>Community Forum</h3>
+          <p>Connect with fellow farmers, share experiences, and learn from collective wisdom.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="100">
+          <div class="feat-icon-wrap" style="background: #f0fdf4; color: #16a34a;">
+            <span>🛒</span>
+          </div>
+          <h3>Marketplace</h3>
+          <p>Buy and sell farm produce, seeds, and equipment at fair real-time market prices.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="200">
+          <div class="feat-icon-wrap" style="background: #f0fdf4; color: #16a34a;">
+            <span>🏪</span>
+          </div>
+          <h3>Store Management</h3>
+          <p>Set up your own digital store and manage inventory, orders, and advertisements easily.</p>
+        </div>
+
+        <div class="feature-card" data-aos="fade-up" data-delay="300">
+          <div class="feat-icon-wrap" style="background: #f5f3ff; color: #7c3aed;">
+            <span>📊</span>
+          </div>
+          <h3>Farm Analytics</h3>
+          <p>Track your farm's performance, monitor diagnosis history, and measure progress over time.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works" id="how">
+    <div class="container">
+      <div class="section-label-pill">How It Works</div>
+      <h2 class="section-title">Get Started in 3 Simple Steps</h2>
+      <p class="section-subtitle">Start using Krishi Mitra today and transform your farming journey</p>
+
+      <div class="steps-grid">
+        <div class="step-card" data-aos="fade-up">
+          <div class="step-number" style="background: #2D6A4F;">1</div>
+          <h3>Create Your Account</h3>
+          <p>Sign up with your mobile number, set up your profile with your location and crop type.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card active-step" data-aos="fade-up" style="animation-delay: 0.15s">
+          <div class="step-number" style="background: #40916C;">2</div>
+          <h3>Get AI-Powered Help</h3>
+          <p>Upload crop photos for diagnosis or ask questions to our voice-enabled AI farming assistant.</p>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step-card" data-aos="fade-up" style="animation-delay: 0.3s">
+          <div class="step-number" style="background: #EE9600;">3</div>
+          <h3>Grow &amp; Connect</h3>
+          <p>Sell your produce in the marketplace and connect with fellow farmers in the community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS SECTION ===== -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-aos="zoom-in">
+          <div class="stat-number" data-target="10000">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Active Farmers</div>
+        </div>
+        <div class="stat-item" data-aos="zoom-in" style="animation-delay:0.1s">
+          <div class="stat-number" data-target="50000">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Crops Diagnosed</div>
+        </div>
+        <div class="stat-item" data-aos="zoom-in" style="animation-delay:0.2s">
+          <div class="stat-number" data-target="8">0</div>
+          <div class="stat-label">Languages Supported</div>
+        </div>
+        <div class="stat-item" data-aos="zoom-in" style="animation-delay:0.3s">
+          <div class="stat-number" data-target="95">0</div>
+          <div class="stat-percent">%</div>
+          <div class="stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARKET PRICES SECTION ===== -->
+  <section class="market" id="market">
+    <div class="container">
+      <div class="section-label-pill orange-pill">Real-Time Market Prices</div>
+      <h2 class="section-title">Today's Market Prices</h2>
+      <p class="section-subtitle">Compare prices across major markets to get the best deal for your produce</p>
+
+      <div class="market-cards">
+        <!-- Pune Market -->
+        <div class="market-card green-market" data-aos="fade-right">
+          <div class="market-card-header green-header">
+            <div class="market-info">
+              <span class="market-dot green-dot"></span>
+              <div>
+                <h3>Pune Market</h3>
+                <small>Pune, Maharashtra</small>
+              </div>
+            </div>
+            <span class="market-badge green-badge">LIVE</span>
+          </div>
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Price/Quintal</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tomato</td>
+                <td class="price green-price">₹1,800</td>
+                <td class="change up">↑ 5%</td>
+              </tr>
+              <tr>
+                <td>Onion</td>
+                <td class="price green-price">₹1,500</td>
+                <td class="change down">↓ 3%</td>
+              </tr>
+              <tr>
+                <td>Potato</td>
+                <td class="price green-price">₹1,200</td>
+                <td class="change neutral">— 0%</td>
+              </tr>
+              <tr>
+                <td>Wheat</td>
+                <td class="price green-price">₹2,150</td>
+                <td class="change up">↑ 2%</td>
+              </tr>
+              <tr>
+                <td>Rice</td>
+                <td class="price green-price">₹2,100</td>
+                <td class="change neutral">— 0%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mumbai Market -->
+        <div class="market-card orange-market" data-aos="fade-left">
+          <div class="market-card-header orange-header">
+            <div class="market-info">
+              <span class="market-dot orange-dot"></span>
+              <div>
+                <h3>Mumbai Market</h3>
+                <small>Mumbai, Maharashtra</small>
+              </div>
+            </div>
+            <span class="market-badge orange-badge">LIVE</span>
+          </div>
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Crop</th>
+                <th>Price/Quintal</th>
+                <th>Change</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tomato</td>
+                <td class="price orange-price">₹1,950</td>
+                <td class="change up">↑ 7%</td>
+              </tr>
+              <tr>
+                <td>Onion</td>
+                <td class="price orange-price">₹1,650</td>
+                <td class="change up">↑ 2%</td>
+              </tr>
+              <tr>
+                <td>Potato</td>
+                <td class="price orange-price">₹1,350</td>
+                <td class="change neutral">— 0%</td>
+              </tr>
+              <tr>
+                <td>Wheat</td>
+                <td class="price orange-price">₹2,250</td>
+                <td class="change up">↑ 3%</td>
+              </tr>
+              <tr>
+                <td>Rice</td>
+                <td class="price orange-price">₹2,200</td>
+                <td class="change down">↓ 1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="market-cta">
+        <a href="#" class="btn btn-outline-dark" id="viewPriceListBtn">View Full Price List →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta" id="community">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-glow"></div>
+        <h2>Ready to Transform Your Farming?</h2>
+        <p>Join thousands of farmers who are already using Krishi Mitra to grow better crops and earn better prices.</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-white" id="downloadAppBtn">📱 Download App Now</a>
+          <a href="#" class="btn btn-outline-white" id="getStartedBtn2">Get Started Free</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#" class="nav-logo footer-logo">
+            <div class="logo-icon logo-icon-sm">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="30" r="28" fill="#1B4332" stroke="#2D6A4F" stroke-width="2"/>
+                <rect x="14" y="28" width="22" height="14" rx="3" fill="#52B788"/>
+                <rect x="22" y="22" width="14" height="10" rx="2" fill="#40916C"/>
+                <circle cx="19" cy="40" r="7" fill="#1B4332" stroke="#95D5B2" stroke-width="2"/>
+                <circle cx="19" cy="40" r="3" fill="#52B788"/>
+                <circle cx="33" cy="40" r="5" fill="#1B4332" stroke="#95D5B2" stroke-width="1.5"/>
+                <circle cx="33" cy="40" r="2" fill="#52B788"/>
+                <path d="M36 14 C36 14 48 10 46 22 C44 30 36 28 36 28 C36 28 34 20 36 14Z" fill="#74C69D"/>
+                <path d="M36 14 C36 22 36 28 36 28" stroke="#2D6A4F" stroke-width="1.5"/>
+                <path d="M38 32 Q42 28 46 30" stroke="#95D5B2" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M38 28 Q44 22 50 26" stroke="#95D5B2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+            <span class="logo-text"><span class="green">Green</span><span style="color:#95D5B2">Mitra</span></span>
+          </a>
+          <p class="footer-desc">AI-powered AgriTech platform designed for small and medium farmers in India. Smart farming for prosperous harvests.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Facebook" id="fbLink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Twitter" id="twLink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram" id="igLink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube" id="ytLink">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#1B4332"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#features">AI Assistant</a></li>
+            <li><a href="#features">Crop Diagnosis</a></li>
+            <li><a href="#features">Crop Knowledge</a></li>
+            <li><a href="#market">Marketplace</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+        </div>
+
+        <!-- Features -->
+        <div class="footer-col">
+          <h4>Features</h4>
+          <ul>
+            <li><a href="#">Sign Up</a></li>
+            <li><a href="#">Login</a></li>
+            <li><a href="#">My Profile</a></li>
+            <li><a href="#">Diagnosis History</a></li>
+            <li><a href="#market">Market Prices</a></li>
+          </ul>
+        </div>
+
+        <!-- For Businesses -->
+        <div class="footer-col">
+          <h4>For Businesses</h4>
+          <ul>
+            <li><a href="#">Store Registration</a></li>
+            <li><a href="#">Store Dashboard</a></li>
+            <li><a href="#">Create Advertisement</a></li>
+            <li><a href="#">Admin Panel</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Krishi Mitra. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
